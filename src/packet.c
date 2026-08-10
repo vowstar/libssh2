@@ -1110,6 +1110,7 @@ ssh2_packet_add_jump_point1:
                                           "exit-signal status error");
 
                         channelp->exit_status = (int)status;
+                        channelp->exit_status_received = 1;
 
                         ssh2_deb((session, LIBSSH2_TRACE_CONN,
                                   "Exit status %d received for channel %u/%u",

@@ -23,6 +23,7 @@ man_MANS = \
   libssh2_channel_direct_tcpip_ex.3 \
   libssh2_channel_eof.3 \
   libssh2_channel_exec.3 \
+  libssh2_channel_exit_status_received.3 \
   libssh2_channel_flush.3 \
   libssh2_channel_flush_ex.3 \
   libssh2_channel_flush_stderr.3 \

@@ -5,6 +5,7 @@ Title: libssh2_channel_get_exit_status
 Section: 3
 Source: libssh2
 See-also:
+  - libssh2_channel_exit_status_received(3)
 ---
 
 # NAME
