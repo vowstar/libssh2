@@ -27,6 +27,7 @@ DOCKER_TESTS = \
   test_auth_pubkey_ok_rsa_openssh \
   test_auth_pubkey_ok_rsa_signed \
   test_auth_pubkey_ok_rsa_sha2_256_signed \
+  test_exit_status \
   test_hostkey_hash \
   test_read
 

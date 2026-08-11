@@ -1,0 +1,24 @@
+.\" Copyright (C) The libssh2 project and its contributors.
+.\" SPDX-License-Identifier: BSD-3-Clause
+.TH libssh2_channel_has_exit_status 3 "11 Aug 2026" "libssh2" "libssh2"
+.SH NAME
+libssh2_channel_has_exit_status - check if an exit status arrived
+.SH SYNOPSIS
+.nf
+#include <libssh2.h>
+
+int
+libssh2_channel_has_exit_status(LIBSSH2_CHANNEL *channel)
+.fi
+.SH DESCRIPTION
+\fIchannel\fP - Closed channel stream to query.
+
+Reports whether the remote host sent an \fIexit-status\fP request for the
+named channel. libssh2_channel_get_exit_status(3) returns 0 both for a real
+exit status of 0 and for a channel that never received the request, so it
+cannot tell the two apart on its own.
+.SH RETURN VALUE
+Returns 1 if an \fIexit-status\fP request was received for the channel,
+otherwise 0. Also returns 0 when \fIchannel\fP is NULL.
+.SH SEE ALSO
+libssh2_channel_get_exit_status(3)

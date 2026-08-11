@@ -1795,6 +1795,21 @@ libssh2_channel_get_exit_status(LIBSSH2_CHANNEL *channel)
 }
 
 /*
+ * Return 1 if the channel received an exit-status request, otherwise 0.
+ * libssh2_channel_get_exit_status() cannot report this.  A server that closes
+ * a channel without sending the request leaves the status at 0, the same
+ * value a successful command reports.  We return a zero if channel is NULL.
+ */
+LIBSSH2_API int
+libssh2_channel_has_exit_status(LIBSSH2_CHANNEL *channel)
+{
+    if(!channel)
+        return 0;
+
+    return channel->exit_status_received;
+}
+
+/*
  * libssh2_channel_get_exit_signal
  *
  * Get exit signal (without leading "SIG"), error message, and language
